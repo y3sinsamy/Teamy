@@ -3,11 +3,12 @@
   var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
   var navLinks = new[]
   {
-    new { Title = "Home", Action = "Index" },
-    new { Title = "Matches", Action = "Matches" },
-    new { Title = "Players", Action = "Players" },
-    new { Title = "Blog", Action = "Blog" },
-    new { Title = "Contact", Action = "Contact" },
+    new { Title = "Home", Action = "Index", bg = 3 },
+    new { Title = "Matches", Action = "Matches", bg = 2 },
+    new { Title = "Players", Action = "Players", bg = 1 },
+    new { Title = "Blog", Action = "Blog", bg = 3 },
+    new { Title = "Contact", Action = "Contact", bg = 1 },
+    new { Title = "Temp Post Title", Action = "Post", bg = 2 },
   };
 }
 
@@ -33,6 +34,7 @@
           <ul class="site-menu main-menu js-clone-nav mr-auto d-none d-lg-block">
             @foreach (var link in navLinks)
             {
+              if(link.Action == "Post") continue;
               var isActive = (currentController == "Home" && link.Action == currentAction) ? "active" : "";
               <li class="@isActive">
                 <a class="nav-link" asp-controller="Home" asp-action="@link.Action">
@@ -50,7 +52,7 @@
   </div>
 </header>
 
-<div class="hero overlay">
+<div class="hero overlay" style="background-image: url('../images/bg_@navLinks[navLinks.ToList().FindIndex((page)=>page.Action == currentAction)].bg\.jpg');">
   <div class="container">
     <div class="row align-items-center">
       @if(currentAction == "Index")

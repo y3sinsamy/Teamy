@@ -855,7 +855,7 @@ h5,
 .hero {
   background-size: cover;
   background-position: center center;
-  background-image: url('../images/bg_3.jpg');
+  /* background-image: url('../images/bg_3.jpg'); */
 }
 .hero,
 .hero > .container > .row {
